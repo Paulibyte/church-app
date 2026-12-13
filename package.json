@@ -2,12 +2,14 @@
   "name": "church-app",
   "version": "1.0.0",
   "scripts": {
-    "dev": "next dev -p 3030",
+    "dev": "next dev -p 3040",
     "build": "next build",
-    "start": "next start -p 3030",
+    "start": "next start -p 3040",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "seed": "tsx scripts/seed.ts"
+    "seed": "tsx scripts/seed.ts",
+    "bible:import": "tsx scripts/import-bible.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

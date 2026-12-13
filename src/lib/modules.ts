@@ -14,4 +14,4 @@ export const MODULES = [
   { href: "/groups", label: "Departments", icon: "users", stage: 9 },
 ] as const;
 
-export const CURRENT_STAGE = 1;
+export const CURRENT_STAGE = 6;

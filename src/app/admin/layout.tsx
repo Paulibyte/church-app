@@ -16,19 +16,19 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       { href: "/admin/members", label: "Members", show: can(r, "manageMembers") },
     ]},
     { title: "Word", items: [
-      { href: "/admin/devotions", label: "Devotions", stage: 2, show: can(r, "publishWord") },
-      { href: "/admin/sermons", label: "Sermons & Live", stage: 2, show: can(r, "publishWord") },
+      { href: "/admin/devotions", label: "Devotions", show: can(r, "publishWord") },
+      { href: "/admin/sermons", label: "Sermons & Live", show: can(r, "publishWord") },
     ]},
     { title: "Giving", items: [
-      { href: "/admin/payments", label: "Confirm payments", stage: 4, show: can(r, "confirmPayments") },
-      { href: "/admin/projects", label: "Church projects", stage: 4, show: can(r, "confirmPayments") },
+      { href: "/admin/payments", label: "Confirm payments", show: can(r, "confirmPayments") },
+      { href: "/admin/projects", label: "Church projects", show: can(r, "confirmPayments") },
     ]},
     { title: "Care", items: [
-      { href: "/admin/chats", label: "Pastor's inbox", stage: 5, show: can(r, "pastoralChat") },
+      { href: "/admin/chats", label: "Pastor's inbox", show: can(r, "pastoralChat") },
       { href: "/admin/prayer", label: "Prayer & testimonies", stage: 7, show: can(r, "moderate") },
     ]},
     { title: "Ministry", items: [
-      { href: "/admin/kids", label: "Sunday school", stage: 6, show: can(r, "sundaySchool") },
+      { href: "/admin/kids", label: "Sunday school", show: can(r, "sundaySchool") },
       { href: "/admin/events", label: "Events & attendance", stage: 8, show: can(r, "attendance") },
       { href: "/admin/groups", label: "Departments & cells", stage: 9, show: can(r, "manageMembers") },
     ]},

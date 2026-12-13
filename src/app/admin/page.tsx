@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { count, eq, desc } from "drizzle-orm";
+import { and, count, eq, desc, isNull } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { requirePerm } from "@/lib/auth";
 
@@ -10,6 +10,11 @@ export default async function AdminHome() {
   const [total, active, pending] = await Promise.all([
     c(), c(eq(schema.users.status, "ACTIVE")), c(eq(schema.users.status, "PENDING")),
   ]);
+  const [[{ pay }], [{ chats }]] = await Promise.all([
+    db.select({ pay: count() }).from(schema.payments).where(eq(schema.payments.status, "PENDING")),
+    db.select({ chats: count() }).from(schema.chatMessages).innerJoin(schema.chatThreads, eq(schema.chatMessages.threadId, schema.chatThreads.id))
+      .where(and(eq(schema.chatMessages.senderId, schema.chatThreads.memberId), isNull(schema.chatMessages.readAt))),
+  ]);
   const recent = await db.select().from(schema.users).orderBy(desc(schema.users.createdAt)).limit(5);
   return (
     <div className="stack">
@@ -19,6 +24,10 @@ export default async function AdminHome() {
         <div className="card stat"><div className="muted small">Active members</div><div className="n">{active}</div></div>
         <div className="card stat"><div className="muted small">Awaiting approval</div><div className="n" style={{ color: pending ? "var(--warn)" : undefined }}>{pending}</div>
           {pending > 0 && <Link className="small" href="/admin/members?status=PENDING">Review →</Link>}</div>
+        <div className="card stat"><div className="muted small">Payments to confirm</div><div className="n" style={{ color: pay ? "var(--warn)" : undefined }}>{pay}</div>
+          {pay > 0 && <Link className="small" href="/admin/payments">Confirm →</Link>}</div>
+        <div className="card stat"><div className="muted small">Unread messages to pastor</div><div className="n" style={{ color: chats ? "var(--warn)" : undefined }}>{chats}</div>
+          {chats > 0 && <Link className="small" href="/admin/chats">Open inbox →</Link>}</div>
       </div>
       <div className="card">
         <h2>Newest sign-ups</h2>

@@ -1,5 +1,5 @@
 // Minimal offline support: cache the app shell and last-seen pages; network first.
-const CACHE = "church-v1";
+const CACHE = "church-v2";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
@@ -12,7 +12,7 @@ self.addEventListener("fetch", (e) => {
     fetch(req).then((res) => {
       // Only cache static assets and public files — never personal pages on shared phones.
       const u = new URL(req.url).pathname;
-      if (res.ok && (u.startsWith("/_next/static") || u.startsWith("/files/") || u === "/app-icon")) {
+      if (res.ok && (u.startsWith("/_next/static") || u.startsWith("/files/") || u === "/app-icon" || /^\/bible\/(KJV|WEB)\//.test(u))) {
         const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy));
       }
       return res;

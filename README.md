@@ -8,16 +8,16 @@ name, logo, colours, service times, livestream link, bank account and approval r
 
 | Stage | Module | Status |
 |---|---|---|
-| 1 | Foundation: database for all modules, sign-up/login (phone or email), 7 roles, member approval, church branding, profile, admin shell, PWA | ✅ Done |
-| 2 | Daily devotions (scripture, message, prayer, confession, audio), sermon library (audio/YouTube), Watch Live | Next |
-| 3 | Bible: KJV + World English Bible (both public domain), offline, search, bookmarks, read-aloud | |
-| 4 | Giving: tithes (by month), offerings, project donations with progress bars, slip upload → Finance confirms → receipt, giving history & statements | |
-| 5 | Talk to Pastor: private chat threads by topic (counselling, prayer, marriage, deliverance…) | |
-| 6 | Kids Church: Sunday school classes by age, weekly lessons, memory verse, story, quiz; parents add children | |
-| 7 | Prayer wall (private/public, "I prayed"), testimonies with approval | |
-| 8 | Events & programmes (crusades, vigils, conventions), RSVP, service attendance check-in by code, first-timers | |
+| 1 | Foundation: sign-up/login, 7 roles, member approval, church branding, profile, admin shell, PWA | ✅ |
+| 2 | Daily devotions (auto-filled scripture, prayer, confession, audio or read-aloud), sermon library (YouTube/audio, series, search), Watch Live | ✅ |
+| 3 | Bible: KJV + World English Bible, book/chapter browser, search by word or reference, verse share, read-aloud, font size, continue reading | ✅ |
+| 4 | Giving: tithes by month, offerings, project donations with progress bars, slip upload → Finance confirms → receipt; yearly tithe card; CSV export | ✅ |
+| 5 | Talk to Pastor: private conversations by topic, pastor's inbox, unread counts, mark resolved | ✅ |
+| 6 | Kids Church: children placed in classes by age, weekly lessons with memory verse, story, read-aloud, quiz & progress; teacher screens | ✅ |
+| 7 | Prayer wall (private/public, "I prayed"), testimonies with approval | Next |
+| 8 | Events & programmes (crusades, vigils, conventions), RSVP, attendance check-in, first-timers | |
 | 9 | Departments & cell groups, targeted announcements | |
-| 10 | Push notifications, reports/exports, backups, hardening | |
+| 10 | Push notifications, reports, backups, hardening | |
 
 ## Roles
 Super Admin · Pastor · Finance Officer · Media Team · Sunday School Teacher · Dept/Cell Leader · Member
@@ -29,10 +29,12 @@ cp .env.example .env        # set DATABASE_URL and AUTH_SECRET
 npm install
 npx drizzle-kit migrate     # creates all tables
 npm run seed                # giving categories, departments, kids classes, optional admin
-npm run dev                 # http://localhost:3030
+npm run bible:import        # loads KJV + WEB (about 10 seconds)
+npm run seed:demo           # optional sample devotions, project and kids lesson
+npm run dev                 # http://localhost:3040
 ```
 
-## Deploy on the VPS (PM2 + Nginx, port 3030)
+## Deploy on the VPS (PM2 + Nginx or Caddy, port 3040)
 ```bash
 sudo -u postgres psql -c "CREATE USER church WITH PASSWORD '...';" -c "CREATE DATABASE church OWNER church;"
 sudo mkdir -p /var/www/church-uploads && sudo chown $USER /var/www/church-uploads
