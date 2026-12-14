@@ -30,7 +30,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         {children}
         <script dangerouslySetInnerHTML={{ __html:
-          `if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'))}` }} />
+          `if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'))}`+
+          // Keep Chrome's install prompt so the Install button can show it later.
+          `addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__installPrompt=e;dispatchEvent(new Event('installready'))});`+
+          `addEventListener('appinstalled',()=>{window.__installPrompt=null;dispatchEvent(new Event('installdone'))});` }} />
       </body>
     </html>
   );

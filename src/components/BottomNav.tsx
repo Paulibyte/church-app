@@ -8,7 +8,7 @@ const ITEMS = [
   { href: "/word", label: "Word", icon: "sun" },
   { href: "/bible", label: "Bible", icon: "book" },
   { href: "/give", label: "Give", icon: "gift" },
-  { href: "/more", label: "More", icon: "grid" },
+  { href: "/more", label: "Menu", icon: "grid" },
 ];
 export default function BottomNav() {
   const path = usePathname();

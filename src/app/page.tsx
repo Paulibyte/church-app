@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getSettings } from "@/lib/settings";
 import Brand from "@/components/Brand";
+import InstallApp from "@/components/InstallApp";
 
 export default async function Landing() {
   const s = await getSettings();
@@ -17,6 +18,7 @@ export default async function Landing() {
             <Link href="/login" className="btn ghost" style={{ color: "#fff", borderColor: "rgba(255,255,255,.4)" }}>Member login</Link>
           </div>
         </section>
+        <InstallApp appName={s.shortName} />
         <section className="card">
           <h2>Service times</h2>
           {s.serviceTimes.split("\n").filter(Boolean).map((l) => <p key={l} style={{ margin: ".2rem 0" }}>{l}</p>)}

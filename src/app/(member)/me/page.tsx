@@ -3,11 +3,13 @@ import { ROLE_LABELS } from "@/lib/roles";
 import { logout } from "@/app/(auth)/actions";
 import { PasswordForm, ProfileForm } from "./ProfileForms";
 import { initials } from "@/components/Brand";
+import InstallApp from "@/components/InstallApp";
+import { getSettings } from "@/lib/settings";
 
 export const metadata = { title: "My profile" };
 
 export default async function Me() {
-  const u = await requireUser();
+  const [u, s] = await Promise.all([requireUser(), getSettings()]);
   return (
     <div className="stack">
       <div className="card row">
@@ -18,6 +20,7 @@ export default async function Me() {
           <p className="muted small" style={{ margin: 0 }}>{u.phone}{u.email ? ` · ${u.email}` : ""}</p>
           <span className="pill">{ROLE_LABELS[u.role]}</span></div>
       </div>
+      <InstallApp appName={s.shortName} />
       <ProfileForm u={u} />
       <PasswordForm />
       <form action={logout}><button className="btn danger block">Log out</button></form>

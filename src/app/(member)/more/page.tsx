@@ -1,10 +1,16 @@
 import Link from "next/link";
 import ModuleTiles from "@/components/ModuleTiles";
+import InstallApp from "@/components/InstallApp";
+import { getSettings } from "@/lib/settings";
 import { logout } from "@/app/(auth)/actions";
-export default function More() {
+
+export const metadata = { title: "Menu" };
+export default async function More() {
+  const s = await getSettings();
   return (
     <div className="stack">
-      <h1>More</h1>
+      <h1>Menu</h1>
+      <InstallApp appName={s.shortName} />
       <ModuleTiles />
       <div className="card row between"><Link href="/me">My profile</Link>
         <form action={logout}><button className="btn ghost sm">Log out</button></form></div>
