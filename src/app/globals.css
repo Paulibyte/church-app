@@ -190,3 +190,5 @@ audio { width: 100%; margin: .5rem 0; }
 .badge-count { background: var(--bad); color: #fff; border-radius: 999px; padding: 0 .45rem; font-size: .72rem; font-weight: 700; margin-left: .35rem; }
 @media print { .topbar, .bottomnav, .no-print { display: none !important; } body { background: #fff; } .card { box-shadow: none; } }
 .hero .btn.ghost { color: #fff; border-color: rgba(255,255,255,.55); }
+label.row { flex-wrap: nowrap; align-items: flex-start; }
+label.row input[type="checkbox"] { margin-top: .25rem; flex-shrink: 0; }

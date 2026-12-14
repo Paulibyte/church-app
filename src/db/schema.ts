@@ -244,6 +244,13 @@ export const prayerRequests = pgTable("prayer_requests", {
   createdAt: created(),
 });
 
+// One row per member who tapped "I prayed" (keeps the count honest).
+export const prayerPrayed = pgTable("prayer_prayed", {
+  requestId: text("request_id").notNull().references(() => prayerRequests.id, { onDelete: "cascade" }),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  createdAt: created(),
+}, (t) => ({ pk: primaryKey({ columns: [t.requestId, t.userId] }) }));
+
 export const testimonies = pgTable("testimonies", {
   id: id(),
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),

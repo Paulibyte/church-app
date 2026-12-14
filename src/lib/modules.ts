@@ -12,6 +12,8 @@ export const MODULES = [
   { href: "/testimonies", label: "Testimonies", icon: "star", stage: 7 },
   { href: "/events", label: "Events", icon: "calendar", stage: 8 },
   { href: "/groups", label: "Departments", icon: "users", stage: 9 },
+  { href: "/announcements", label: "Notices", icon: "bell", stage: 9 },
+  { href: "/checkin", label: "Check in", icon: "check", stage: 8 },
 ] as const;
 
-export const CURRENT_STAGE = 6;
+export const CURRENT_STAGE = 9;

@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { requireUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
-import { lagosToday, fmtDate } from "@/lib/format";
+import { lagosToday, fmtDate, fmtDateTime } from "@/lib/format";
 import ModuleTiles from "@/components/ModuleTiles";
 import SermonRow from "@/components/SermonRow";
+import AnnouncementCard from "@/components/AnnouncementCard";
+import { announcementsFor } from "@/lib/announcements";
 
 function greeting() {
   const h = Number(new Intl.DateTimeFormat("en-NG", { hour: "numeric", hour12: false, timeZone: "Africa/Lagos" }).format(new Date()));
@@ -20,6 +22,8 @@ export default async function Home({ searchParams }: { searchParams: { e?: strin
   const m = schema.chatMessages, t = schema.chatThreads;
   const [{ unread }] = await db.select({ unread: sql<number>`count(*)::int` }).from(m).innerJoin(t, eq(m.threadId, t.id))
     .where(and(eq(t.memberId, u.id), sql`${m.senderId} <> ${u.id}`, sql`${m.readAt} is null`));
+  const notices = await announcementsFor(u, 3);
+  const [nextEvent] = await db.select().from(schema.events).where(gte(schema.events.startsAt, new Date())).orderBy(asc(schema.events.startsAt)).limit(1);
   return (
     <div className="stack">
       {searchParams.e === "forbidden" && <div className="alert bad">You don't have access to that page.</div>}
@@ -36,6 +40,12 @@ export default async function Home({ searchParams }: { searchParams: { e?: strin
           <p className="muted small" style={{ margin: 0 }}>{dev.scriptureRef}{dev.scriptureText ? ` — ${dev.scriptureText.slice(0, 120)}${dev.scriptureText.length > 120 ? "…" : ""}` : ""}</p></>
           : <p className="muted small" style={{ marginTop: ".4rem" }}>Today's devotion will be posted soon. Tap to read recent ones.</p>}
       </Link>
+      {notices.length > 0 && <div className="stack" style={{ gap: ".6rem" }}>
+        <div className="row between"><h2 style={{ margin: 0 }}>Announcements</h2><Link href="/announcements" className="small">All →</Link></div>
+        {notices.map((r) => <AnnouncementCard key={r.a.id} r={r} short />)}</div>}
+      {nextEvent && <Link href={`/events/${nextEvent.id}`} className="card row between" style={{ color: "var(--ink)" }}>
+        <span><span className="section-title" style={{ margin: 0 }}>Coming up</span><br /><strong>{nextEvent.title}</strong><br />
+          <span className="muted small">{fmtDateTime(nextEvent.startsAt)}{nextEvent.venue ? ` · ${nextEvent.venue}` : ""}</span></span><span className="small">Details →</span></Link>}
       <ModuleTiles />
       {sermon && <div><div className="row between"><h2 style={{ margin: 0 }}>Latest sermon</h2><Link href="/word/sermons" className="small">All sermons →</Link></div>
         <div style={{ marginTop: ".5rem" }}><SermonRow s={sermon} /></div></div>}

@@ -14,10 +14,10 @@ name, logo, colours, service times, livestream link, bank account and approval r
 | 4 | Giving: tithes by month, offerings, project donations with progress bars, slip upload → Finance confirms → receipt; yearly tithe card; CSV export | ✅ |
 | 5 | Talk to Pastor: private conversations by topic, pastor's inbox, unread counts, mark resolved | ✅ |
 | 6 | Kids Church: children placed in classes by age, weekly lessons with memory verse, story, read-aloud, quiz & progress; teacher screens | ✅ |
-| 7 | Prayer wall (private/public, "I prayed"), testimonies with approval | Next |
-| 8 | Events & programmes (crusades, vigils, conventions), RSVP, attendance check-in, first-timers | |
-| 9 | Departments & cell groups, targeted announcements | |
-| 10 | Push notifications, reports, backups, hardening | |
+| 7 | Prayer wall (private or on the wall, anonymous option, "I prayed" count, answered), testimonies with approval | ✅ |
+| 8 | Events & programmes with flyers, RSVP + guests, add-to-calendar; service check-in by 6-digit code / QR, usher marking, first-timers & headcount, attendance history | ✅ |
+| 9 | Departments & house fellowships (join/leave, leaders, rosters), announcements to whole church / unit / fellowship, pinned notices on home | ✅ |
+| 10 | Push notifications, reports, backups, hardening | Next |
 
 ## Roles
 Super Admin · Pastor · Finance Officer · Media Team · Sunday School Teacher · Dept/Cell Leader · Member

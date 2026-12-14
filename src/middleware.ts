@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
 
-const PROTECTED = ["/home", "/me", "/admin", "/word", "/bible", "/give", "/more", "/pending", "/live", "/pastor", "/kids", "/receipt"];
+const PROTECTED = ["/home", "/me", "/admin", "/word", "/bible", "/give", "/more", "/pending", "/live", "/pastor", "/kids", "/receipt", "/prayer", "/testimonies", "/events", "/checkin", "/groups"];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;

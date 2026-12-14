@@ -25,12 +25,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     ]},
     { title: "Care", items: [
       { href: "/admin/chats", label: "Pastor's inbox", show: can(r, "pastoralChat") },
-      { href: "/admin/prayer", label: "Prayer & testimonies", stage: 7, show: can(r, "moderate") },
+      { href: "/admin/prayer", label: "Prayer & testimonies", show: can(r, "moderate") },
     ]},
     { title: "Ministry", items: [
       { href: "/admin/kids", label: "Sunday school", show: can(r, "sundaySchool") },
-      { href: "/admin/events", label: "Events & attendance", stage: 8, show: can(r, "attendance") },
-      { href: "/admin/groups", label: "Departments & cells", stage: 9, show: can(r, "manageMembers") },
+      { href: "/admin/events", label: "Events", show: can(r, "attendance") },
+      { href: "/admin/attendance", label: "Attendance check-in", show: can(r, "attendance") },
+      { href: "/admin/groups", label: "Departments & cells", show: can(r, "manageMembers") },
+      { href: "/admin/announcements", label: "Announcements", show: can(r, "announce") },
     ]},
     { title: "System", items: [
       { href: "/admin/settings", label: "Church settings", show: can(r, "manageSettings") },

@@ -21,6 +21,7 @@ export const PERMS = {
   sundaySchool: ["SUPER_ADMIN", "PASTOR", "TEACHER"],
   moderate: ["SUPER_ADMIN", "PASTOR", "MEDIA"],
   attendance: ["SUPER_ADMIN", "PASTOR", "LEADER"],
+  announce: ["SUPER_ADMIN", "PASTOR", "MEDIA", "LEADER"],
   adminArea: ["SUPER_ADMIN", "PASTOR", "FINANCE", "MEDIA", "TEACHER", "LEADER"],
 } satisfies Record<string, Role[]>;
 
