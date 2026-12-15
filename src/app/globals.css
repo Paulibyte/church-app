@@ -192,3 +192,4 @@ audio { width: 100%; margin: .5rem 0; }
 .hero .btn.ghost { color: #fff; border-color: rgba(255,255,255,.55); }
 label.row { flex-wrap: nowrap; align-items: flex-start; }
 label.row input[type="checkbox"] { margin-top: .25rem; flex-shrink: 0; }
+details > summary::-webkit-details-marker { display: none; }

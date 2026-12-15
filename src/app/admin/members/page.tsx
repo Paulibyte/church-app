@@ -4,6 +4,7 @@ import { db, schema } from "@/db";
 import { requirePerm } from "@/lib/auth";
 import { can, ROLE_LABELS } from "@/lib/roles";
 import { setRole, setStatus } from "./actions";
+import ResetPassword from "./ResetPassword";
 
 export const metadata = { title: "Members" };
 const STATUSES = ["ALL", "PENDING", "ACTIVE", "SUSPENDED"] as const;
@@ -51,7 +52,7 @@ export default async function Members({ searchParams }: { searchParams: { q?: st
                     <input type="hidden" name="id" value={m.id} />
                     {m.status !== "ACTIVE" && <button name="status" value="ACTIVE" className="btn sm">{m.status === "PENDING" ? "Approve" : "Restore"}</button>}
                     {m.status !== "SUSPENDED" && <button name="status" value="SUSPENDED" className="btn ghost sm">Suspend</button>}
-                  </form>}</td>
+                  </form>}{!self && <ResetPassword id={m.id} name={m.fullName.split(" ")[0]!} />}</td>
                 </tr>
               );
             })}

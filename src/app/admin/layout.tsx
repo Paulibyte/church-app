@@ -45,6 +45,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <p className="small" style={{ opacity: .7, margin: ".6rem 0 0" }}>{u.fullName}<br />{ROLE_LABELS[r]}</p>
         <AdminNav sections={sections} />
         <div className="sect">App</div>
+        <Link href="/guide">📘 User guide</Link>
         <Link href="/home">← Member app</Link>
       </aside>
       <main className="container wide" style={{ width: "100%" }}>{children}</main>
